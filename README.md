@@ -2,7 +2,7 @@
 
 《明日方舟》卫戍协议非官方 Android 移植。基于 [StrongholdAssistant v1.5.0](https://github.com/LBEILC/StrongholdAssistant/releases/tag/v1.5.0)，引入 [v1.6.0](https://github.com/LBEILC/StrongholdAssistant/releases/tag/v1.6.0) 的部分试摆逻辑。与上游作者及游戏官方无隶属关系。
 
-**[下载 D04 测试 APK](https://github.com/agardenofonemind/StrongholdAssistant-Android/releases/download/v1.5.0-android.6-dev/StrongholdAssistant-D04-test.apk)** · [手机测试说明](docs/手机测试说明.txt) · [提交问题](https://github.com/agardenofonemind/StrongholdAssistant-Android/issues)
+**[下载 D04 测试 APK](https://raw.githubusercontent.com/agardenofonemind/StrongholdAssistant-Android/87534b0da951e6ab7e8db19b420235e2f5e73546/D04/StrongholdAssistant-D04-test.apk)** · [手机测试说明](docs/手机测试说明.txt) · [提交问题](https://github.com/agardenofonemind/StrongholdAssistant-Android/issues)
 
 Android 7.0 起，建议更新系统 WebView。只需下载后缀为 .apk 的文件。独立包名 `com.lbeilc.stronghold.android.d04test`，使用临时测试签名。可与原包名版本并存，数据独立，后续版本可能无法覆盖安装。尚未通过 Android 真机验收。
 
