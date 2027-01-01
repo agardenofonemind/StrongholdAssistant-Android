@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">高效雅雅 D04 测试</string>
+    <string name="overlay_channel_name">游戏内悬浮窗</string>
+    <string name="overlay_channel_description">在游戏中显示助手已有的目标阵容、重点追踪、推荐摘要和局势</string>
+    <string name="overlay_notification_title">高效雅雅 D04 测试悬浮窗</string>
+    <string name="overlay_notification_text">在游戏中查看目标阵容、重点追踪和推荐摘要</string>
+    <string name="overlay_notification_stop">关闭悬浮窗</string>
+    <string name="screen_capture_channel_name">屏幕捕获</string>
+    <string name="screen_capture_channel_description">显示屏幕捕获运行状态和暂停/停止入口</string>
+    <string name="screen_capture_notification_preparing_title">准备屏幕捕获</string>
+    <string name="screen_capture_notification_running_title">屏幕捕获运行中</string>
+    <string name="screen_capture_notification_paused_title">屏幕捕获已暂停</string>
+    <string name="screen_capture_notification_text">画面只在本机内存处理；点按打开助手调试界面</string>
+    <string name="screen_capture_notification_paused_text">暂停期间不读取新帧；点按继续或停止</string>
+    <string name="screen_capture_action_pause">暂停</string>
+    <string name="screen_capture_action_resume">继续</string>
+    <string name="screen_capture_action_stop">停止</string>
+</resources>

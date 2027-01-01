@@ -1,0 +1,63 @@
+plugins {
+    id 'com.android.application'
+}
+
+// 发布签名不写死在源码里：用 SA_KEYSTORE / SA_KEYSTORE_PASSWORD / SA_KEY_ALIAS / SA_KEY_PASSWORD
+// 四个环境变量提供。未提供时 release 构建使用本机 debug 签名，方便直接从源码构建安装包。
+def saKeystore = System.getenv('SA_KEYSTORE')
+if (saKeystore && !(System.getenv('SA_KEYSTORE_PASSWORD') && System.getenv('SA_KEY_ALIAS') && System.getenv('SA_KEY_PASSWORD'))) {
+    throw new GradleException('设置了 SA_KEYSTORE，但缺少 SA_KEYSTORE_PASSWORD / SA_KEY_ALIAS / SA_KEY_PASSWORD')
+}
+
+android {
+    namespace 'com.lbeilc.stronghold.android'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.lbeilc.stronghold.android.d04test'
+        minSdk 24
+        targetSdk 34
+        versionCode 15006
+        versionName '1.5.0-android.6-dev'
+        // 仅打包 arm64-v8a / armeabi-v7a 等原生库时用；本项目没有原生库，保持默认
+    }
+
+    signingConfigs {
+        if (saKeystore) {
+            release {
+                storeFile file(saKeystore)
+                storePassword System.getenv('SA_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('SA_KEY_ALIAS')
+                keyPassword System.getenv('SA_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            // 有正式密钥用正式密钥；没有就用本机 debug 签名（仅适合自测/开发）
+            signingConfig saKeystore ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packaging {
+        resources {
+            excludes += ['META-INF/DEPENDENCIES', 'META-INF/LICENSE', 'META-INF/LICENSE.txt', 'META-INF/NOTICE', 'META-INF/NOTICE.txt']
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}

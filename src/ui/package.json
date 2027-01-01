@@ -1,0 +1,31 @@
+{
+  "name": "stronghold-assistant-ui",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "test": "node --test tests/placement.test.mjs && node --test tests/matchSource.test.mjs && node tests/match-lineups.mjs && node --test tests/shopRecognition.test.mjs && node --test tests/overlaySnapshot.test.mjs && node --test tests/frameSource.test.mjs && node --test tests/liveRecognition.test.mjs && node --test tests/liveClassification.test.mjs",
+    "test:capture": "node --test tests/frameSource.test.mjs",
+    "test:overlay": "node --test tests/overlaySnapshot.test.mjs",
+    "test:recognition": "node --test tests/shopRecognition.test.mjs",
+    "test:live": "node --test tests/liveRecognition.test.mjs && node --test tests/liveClassification.test.mjs"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "7.3.1",
+    "@tsconfig/svelte": "5.0.8",
+    "jpeg-js": "^0.4.4",
+    "pngjs": "^7.0.0",
+    "remixicon": "^4.9.1",
+    "svelte": "5.57.3",
+    "svelte-check": "4.7.8",
+    "typescript": "6.0.3",
+    "vite": "8.3.5"
+  },
+  "dependencies": {
+    "tesseract.js": "^6.0.1"
+  }
+}
